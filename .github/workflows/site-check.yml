@@ -1,0 +1,161 @@
+name: Website quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate pages, links, metadata and discovery files
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          import json, re, sys, xml.etree.ElementTree as ET
+
+          ROOT = Path(".").resolve()
+          errors = []
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links, self.ids, self.canonicals = [], set(), []
+                  self.title = False
+                  self.description = False
+                  self.in_title = False
+                  self.in_jsonld = False
+                  self.json_text = ""
+                  self.json_blocks = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a: self.ids.add(a["id"])
+                  if tag == "title": self.in_title = True
+                  if tag == "meta" and a.get("name", "").lower() == "description" and a.get("content", "").strip():
+                      self.description = True
+                  if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+                      self.canonicals.append(a.get("href", ""))
+                  for key in ("href", "src"):
+                      if a.get(key): self.links.append(a[key])
+                  if tag == "script" and a.get("type", "").lower() == "application/ld+json":
+                      self.in_jsonld = True
+                      self.json_text = ""
+              def handle_endtag(self, tag):
+                  if tag == "title": self.in_title = False
+                  if tag == "script" and self.in_jsonld:
+                      self.json_blocks.append(self.json_text)
+                      self.in_jsonld = False
+              def handle_data(self, data):
+                  if self.in_title and data.strip(): self.title = True
+                  if self.in_jsonld: self.json_text += data
+
+          pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+          public_pages = [p for p in pages if p.relative_to(ROOT).as_posix() != "404.html"]
+          parsed = {}
+          for page in pages:
+              parser = PageParser()
+              try:
+                  parser.feed(page.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"{page}: HTML parsing failed: {exc}")
+                  continue
+              parsed[page] = parser
+              if page in public_pages:
+                  rel = page.relative_to(ROOT).as_posix()
+                  if not parser.title: errors.append(f"{rel}: missing title")
+                  if not parser.description: errors.append(f"{rel}: missing meta description")
+                  if len(parser.canonicals) != 1 or not parser.canonicals[0]:
+                      errors.append(f"{rel}: expected exactly one canonical URL")
+              for block in parser.json_blocks:
+                  try: json.loads(block)
+                  except Exception as exc: errors.append(f"{page.relative_to(ROOT)}: invalid JSON-LD: {exc}")
+
+          def resolve_local(page, raw):
+              u = urlparse(raw)
+              if u.scheme or u.netloc or raw.startswith("//") or raw.startswith(("mailto:", "tel:", "javascript:", "data:")):
+                  return None, None
+              path = unquote(u.path)
+              if not path: target = page
+              elif path.startswith("/"): target = ROOT / path.lstrip("/")
+              else: target = page.parent / path
+              if path.endswith("/") or (target.exists() and target.is_dir()):
+                  target = target / "index.html"
+              elif not target.suffix and not target.exists():
+                  target = target / "index.html"
+              try: target = target.resolve()
+              except Exception: return target, u.fragment
+              return target, u.fragment
+
+          for page, parser in parsed.items():
+              for raw in parser.links:
+                  target, fragment = resolve_local(page, raw)
+                  if target is None: continue
+                  if not target.exists():
+                      errors.append(f"{page.relative_to(ROOT)}: broken local link or asset: {raw}")
+                      continue
+                  if fragment and target.suffix.lower() == ".html" and target in parsed:
+                      if fragment not in parsed[target].ids:
+                          errors.append(f"{page.relative_to(ROOT)}: missing anchor #{fragment} in {target.relative_to(ROOT)}")
+
+          sitemap = ROOT / "sitemap.xml"
+          if not sitemap.exists():
+              errors.append("sitemap.xml is missing")
+          else:
+              try:
+                  root = ET.parse(sitemap).getroot()
+                  ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  locs = [el.text for el in root.findall(".//s:loc", ns) if el.text]
+                  if len(locs) != len(set(locs)): errors.append("sitemap.xml contains duplicate URLs")
+                  found = set()
+                  for loc in locs:
+                      u = urlparse(loc)
+                      path = unquote(u.path)
+                      target = ROOT / path.lstrip("/")
+                      if path.endswith("/") or not target.suffix: target = target / "index.html"
+                      if not target.exists(): errors.append(f"sitemap URL has no matching file: {loc}")
+                      else: found.add(target.resolve())
+                  for page in public_pages:
+                      if page.resolve() not in found: errors.append(f"public page missing from sitemap: {page.relative_to(ROOT)}")
+              except Exception as exc:
+                  errors.append(f"sitemap.xml is invalid: {exc}")
+
+          robots = ROOT / "robots.txt"
+          if not robots.exists() or "sitemap:" not in robots.read_text(encoding="utf-8").lower():
+              errors.append("robots.txt is missing a Sitemap directive")
+
+          llms = ROOT / "llms.txt"
+          if not llms.exists():
+              errors.append("llms.txt is missing")
+          else:
+              for url in re.findall(r"https://avadhanambooks\\.github\\.io/[^\\s)]+", llms.read_text(encoding="utf-8")):
+                  u = urlparse(url)
+                  target = ROOT / unquote(u.path).lstrip("/")
+                  if u.path.endswith("/") or not target.suffix: target = target / "index.html"
+                  if not target.exists(): errors.append(f"llms.txt references a missing local page: {url}")
+
+          css = ROOT / "assets/css/site.css"
+          if css.exists():
+              text = css.read_text(encoding="utf-8")
+              if text.count("{") != text.count("}"): errors.append("CSS brace counts do not match")
+          if errors:
+              print("SITE CHECK FAILED")
+              for item in errors: print(" -", item)
+              sys.exit(1)
+          print(f"Site checks passed: {len(public_pages)} public HTML pages, sitemap, local links/assets, JSON-LD, robots.txt and llms.txt.")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check assets/js/site.js
