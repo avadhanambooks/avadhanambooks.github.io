@@ -1,1 +1,25 @@
-# avadhanambooks.github.io
+# AVADHANAM website
+
+A lightweight, accessible, mobile-first static website for the AVADHANAM publishing imprint. Intended GitHub Pages address: https://avadhanambooks.github.io/.
+
+## Structure
+- `index.html` — homepage
+- `assets/css/site.css` — visual design system and responsive styles
+- `assets/js/site.js` — progressive enhancement and Gift Discovery interaction
+- `books/` — catalogue and book detail pages
+- `journal/` — editorial guides
+- `gift-discovery/`, `about/`, `contact/`, `questions/` — visitor information and discovery tools
+- `privacy/`, `terms/` — starter policy pages requiring owner review
+- `sitemap.xml`, `robots.txt` — crawl guidance
+
+## Hosting
+Static HTML/CSS/JS; no build step or paid service is required. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save if Pages is not already enabled.
+
+## Before public launch
+- Replace the typographic book mockup with the approved retail cover image.
+- Set a monitored contact email and confirm it works.
+- Review Privacy Policy and Terms against the actual services and legal requirements.
+- Verify every page, mobile layout, retailer links and canonical URLs after deployment.
+- Submit the sitemap in Google Search Console and Bing Webmaster Tools after the site is live.
+
+Do not add claims about book contents, reviews, results or availability unless verified against the actual published listing and files.
