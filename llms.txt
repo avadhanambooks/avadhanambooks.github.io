@@ -41,3 +41,8 @@ The current birdwatching activity book is intended for adults beginning to explo
 ## Crawling
 - Sitemap: https://avadhanambooks.github.io/sitemap.xml
 - Robots: https://avadhanambooks.github.io/robots.txt
+
+## Additional editorial guides
+- What to gift someone who has everything: https://avadhanambooks.github.io/journal/gift-for-someone-who-has-everything/
+- Thoughtful gifts for parents who love nature: https://avadhanambooks.github.io/journal/gifts-for-parents-who-love-nature/
+- Birdwatching activity book vs field guide: https://avadhanambooks.github.io/journal/birdwatching-activity-book-vs-field-guide/
