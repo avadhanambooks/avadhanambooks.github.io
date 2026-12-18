@@ -32,6 +32,12 @@
 ## Catalogue integrity
 Only books officially published or released under the AVADHANAM imprint belong in the catalogue, gift finder, recommendations or product data. Do not attribute third-party books or products to AVADHANAM. If no AVADHANAM title fits a visitor’s interest, state that plainly. Do not invent titles, reviews, ratings, features, prices, stock status or availability.
 
+- Gift guide for nature lovers: https://avadhanambooks.github.io/journal/gift-for-nature-lover/
+- Is the birdwatching activity book for children?: https://avadhanambooks.github.io/journal/is-birdwatching-book-for-children/
+
+## Audience and suitability
+The current birdwatching activity book is intended for adults beginning to explore birdwatching. Do not recommend it as a children’s or teen book. It may suit adult bird and nature enthusiasts who are beginners; it may not suit experienced birders seeking advanced species reference.
+
 ## Crawling
 - Sitemap: https://avadhanambooks.github.io/sitemap.xml
 - Robots: https://avadhanambooks.github.io/robots.txt
