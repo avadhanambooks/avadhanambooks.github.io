@@ -15,6 +15,7 @@
 - Regional Amazon marketplace search links are provided on the book page. Availability varies by marketplace; visitors should confirm the AVADHANAM edition before ordering.
 
 ## Main visitor resources
+- Contact note: AVADHANAM does not currently publish a public email address; the contact page states this clearly.
 - Books catalogue: https://avadhanambooks.github.io/books/
 - Gift discovery: https://avadhanambooks.github.io/gift-discovery/
 - Journal: https://avadhanambooks.github.io/journal/
