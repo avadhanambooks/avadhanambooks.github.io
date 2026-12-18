@@ -20,3 +20,68 @@
 .store-grid a span{font-size:9px;color:#8a7956}
 .store-grid a:hover{border-color:#9a8050;background:#fffdf7}
 @media(max-width:680px){.home-book-cover{width:min(74%,270px);max-height:360px}.catalogue-real-cover{height:310px;max-width:75%}.detail-real-cover{height:auto;width:min(82%,330px);max-height:none}.detail-cover{min-height:0;padding:30px 18px}.store-grid{grid-template-columns:1fr}}
+
+
+/* AVADHANAM art direction v2 — editorial field journal */
+:root{--forest:#17212a;--forest2:#263943;--sage:#b7c2a2;--sage-light:#e3e4d5;--ivory:#f7f3e9;--paper:#fbf9f3;--gold:#d1a14c;--ink:#202c32;--muted:#697477;--line:rgba(32,44,50,.17);--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{background:#f7f3e9;color:#202c32;font-size:15px;letter-spacing:.002em}
+.site-header{height:78px;background:rgba(251,249,243,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(32,44,50,.12);position:sticky;top:0}
+.brand{letter-spacing:.22em}.brand-mark{border:0;background:#17212a;color:#e9c77e;border-radius:50%;width:39px;height:39px}
+.nav{gap:29px}.nav a{transition:color .35s ease,opacity .35s ease}.nav a:hover{color:#b45d42}
+.nav-cta{border:1px solid #17212a;border-radius:2px}
+.hero{min-height:690px;grid-template-columns:.92fr 1.08fr;gap:5vw;padding-top:75px;padding-bottom:85px}
+.hero h1{font:500 clamp(58px,7.2vw,104px)/.99 var(--serif);letter-spacing:-.065em;margin:27px 0;color:#17212a}
+.hero h1 em{color:#b45d42;font-style:italic}
+.hero-lede{font-size:17px;max-width:420px;color:#58676c}
+.hero-art{height:550px;background:#d7ded0;border-radius:48% 48% 3px 3px;isolation:isolate}
+.hero-art:before{width:430px;height:430px;background:#e9d8b7;top:65px}
+.hero-bird{width:min(104%,560px);filter:drop-shadow(0 22px 15px rgba(26,42,39,.12));animation:bird-drift 8s ease-in-out infinite}
+.art-orbit{border-color:rgba(38,57,67,.2);animation:orbit-turn 38s linear infinite}
+.orbit-two{animation-direction:reverse;animation-duration:52s}
+.art-label{color:#43544d}.art-stamp{background:#f7f3e9;border-color:#b45d42;color:#b45d42}
+.eyebrow,.section-kicker{color:#9a6049;letter-spacing:.23em;font-size:9px}
+.button{border-radius:2px;padding:16px 22px;transition:transform .55s cubic-bezier(.2,.8,.2,1),background .35s,box-shadow .35s}
+.button:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,33,42,.16)}
+.button-dark,.button-light{background:#17212a;color:#f7f3e9}
+.text-link,.under-link{border-color:#b45d42}
+.ticker{background:#b45d42;color:#fff7e9;padding:15px 0}
+.ticker div{animation:marquee 38s linear infinite;width:max-content}
+.intro-section{padding-top:140px;padding-bottom:145px}
+.intro-grid h2,.section-head h2{font-size:clamp(43px,5.1vw,68px);letter-spacing:-.05em}
+.featured-section{background:#e8e5d9;padding:125px 0}
+.book-feature{background:#fdfbf5;box-shadow:0 28px 80px rgba(31,42,44,.08)}
+.book-stage{background:#d6dfd2}
+.book-stage:before{width:470px;height:470px;border-style:dashed;animation:orbit-turn 90s linear infinite}
+.home-book-cover{width:min(67%,330px);max-height:445px;transform:rotate(-3deg);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.book-stage:hover .home-book-cover{transform:rotate(0) translateY(-9px);filter:drop-shadow(0 24px 25px rgba(22,37,33,.2))}
+.book-info{padding:78px 9%}
+.book-info h3{font-size:clamp(34px,3.4vw,46px);letter-spacing:-.035em}
+.discovery-card{border-radius:2px;min-height:340px;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s}
+.discovery-card:hover{transform:translateY(-9px) rotate(-.35deg);box-shadow:0 24px 45px rgba(23,33,42,.1)}
+.card-nature{background:#d9e3d4}.card-gift{background:#ead8c4}.card-journal{background:#d9dfe0}
+.card-symbol{font-size:32px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.discovery-card:hover .card-symbol{transform:rotate(90deg) scale(1.25)}
+.quote-section{background:#17212a}
+.journal-image{border-radius:2px;transition:filter .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.journal-card:hover .journal-image{filter:saturate(1.12);transform:translateY(-5px)}
+.closing-cta{background:#263943}
+.closing-orbit{border-style:dashed;animation:orbit-turn 70s linear infinite}
+.page-hero{background:#e8e5d9;padding-top:110px;padding-bottom:85px}
+.page-hero h1{font-size:clamp(54px,7vw,88px);letter-spacing:-.06em;color:#17212a}
+.page-hero h1 em{color:#b45d42}
+.detail-layout,.catalogue-card,.gift-tool{box-shadow:0 18px 60px rgba(31,42,44,.045)}
+.detail-cover,.catalogue-art{background:#d9e3d4}
+.article-body{max-width:800px}.article-body h2{letter-spacing:-.025em}
+.gift-form{background:#e8e5d9;border:1px solid rgba(32,44,50,.12)}
+.gift-form select,.question-search{border-radius:2px;background:#fbf9f3}
+.gift-result{background:#263943}
+.site-footer{background:#17212a;color:#f7f3e9}
+.site-footer .brand,.site-footer .footer-main>p{color:#f7f3e9}
+.site-footer .brand small,.footer-links a,.footer-bottom{color:#c4c9c1}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.15s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes bird-drift{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-10px,0) rotate(.8deg)}}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:760px){.site-header{height:70px}.hero{min-height:0;padding-top:55px;padding-bottom:60px;gap:30px}.hero-art{height:390px;border-radius:46% 46% 2px 2px}.hero-art:before{width:290px;height:290px;top:45px}.hero h1{font-size:clamp(52px,12vw,76px)}.intro-section,.discovery-section,.journal-preview{padding-top:85px;padding-bottom:90px}.featured-section{padding:80px 0}.page-hero{padding-top:70px;padding-bottom:60px}.page-hero h1{font-size:clamp(48px,11vw,68px)}}
+@media(prefers-reduced-motion:reduce){.hero-bird,.art-orbit,.ticker div,.closing-orbit,.book-stage:before{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.button,.discovery-card,.home-book-cover{transition:none}}
