@@ -12,6 +12,12 @@ A lightweight, accessible, mobile-first static website for the AVADHANAM publish
 - `privacy/`, `terms/` — starter policy pages requiring owner review
 - `sitemap.xml`, `robots.txt` — crawl guidance
 
+## Catalogue and brand policy
+- This is an AVADHANAM-owned publishing website. Only books and products published or officially released under the AVADHANAM imprint may appear in the catalogue, product pages, gift finder, recommendations, structured product data or promotional placements.
+- Never list, compare, recommend, advertise or affiliate-link to another publisher’s, seller’s, marketplace’s or brand’s products. The sole external purchase destination currently permitted is the retailer listing for an AVADHANAM title itself.
+- If no AVADHANAM title fits a visitor’s interest, say so plainly. Do not fill the gap with third-party products.
+- Add a future title only after AVADHANAM has actually published or formally approved it for public release; do not create fictional product cards or placeholder offers.
+
 ## Hosting
 Static HTML/CSS/JS; no build step or paid service is required. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save if Pages is not already enabled.
 
