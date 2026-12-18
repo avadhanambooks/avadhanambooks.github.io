@@ -25,10 +25,10 @@ Static HTML/CSS/JS; no build step or paid service is required. In GitHub, open *
 In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The GitHub Pages site will publish from the repository root. If GitHub shows a Pages setup prompt, complete this step once.
 
 ## Before public launch
-- Replace the typographic book mockup with the approved retail cover image.
+- Official retail cover is stored in the repository root and displayed on the homepage, catalogue and book detail page.
 - Set a monitored contact email and confirm it works.
 - Review Privacy Policy and Terms against the actual services and legal requirements.
-- Verify every page, mobile layout, retailer links and canonical URLs after deployment.
+- Verify every page, mobile layout, regional Amazon search links and canonical URLs after deployment.
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools after the site is live.
 
 Do not add claims about book contents, reviews, results or availability unless verified against the actual published listing and files.
