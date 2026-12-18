@@ -5,3 +5,18 @@
 @media(max-width:680px){.page-hero{padding-top:65px;padding-bottom:48px}.page-hero h1{font-size:48px}.page-lede{font-size:14px}.catalogue-card,.detail-layout,.gift-tool,.about-body,.contact-panel{grid-template-columns:1fr}.catalogue-art{min-height:340px}.catalogue-copy{padding:40px 8%}.notice-panel{grid-template-columns:1fr;gap:8px}.detail-layout{gap:35px;padding-top:45px;padding-bottom:65px}.detail-cover{min-height:420px}.soft-band h2{font-size:36px}.faq-block{padding-top:60px;padding-bottom:70px}.gift-tool{padding-top:45px;padding-bottom:60px}.gift-form,.gift-result{padding:28px}.gift-result{min-height:340px}.journal-list{padding-top:45px;padding-bottom:70px}.journal-row{grid-template-columns:1fr;gap:20px}.journal-row h2{font-size:26px}.about-body{padding-top:45px;padding-bottom:70px;gap:30px}.about-big{padding:28px}.contact-panel{padding-top:50px;padding-bottom:70px;gap:30px}.contact-panel h2{font-size:38px}}
 
 .question-search-label{display:block;font-size:8px;letter-spacing:.18em;color:#9a8050;margin:0 0 8px}.question-search{display:block;width:100%;max-width:520px;padding:15px 16px;border:1px solid #cbd1c3;background:#f4f0e6;color:#24352d;font:13px var(--sans);outline-offset:3px}.question-search::placeholder{color:#92998e}.question-count{font-size:10px;color:#879187;margin:10px 0 30px}
+
+
+/* Official AVADHANAM retail cover */
+.real-book-cover{display:block;height:auto;object-fit:contain;box-shadow:18px 22px 32px rgba(27,43,32,.22);background:#f5f0e5}
+.home-book-cover{position:relative;z-index:1;width:min(68%,310px);max-height:410px;transform:rotate(-2deg)}
+.catalogue-real-cover{width:auto;height:min(360px,82%);max-width:78%;object-fit:contain}
+.detail-real-cover{width:auto;height:min(590px,calc(100% - 52px));max-width:82%;object-fit:contain}
+.detail-cover{padding:28px 18px}
+.regional-stores{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.regional-stores h3{margin:8px 0 10px!important}
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.store-grid a{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #d8ddcf;background:#f2f0e7;color:#344b3c;font-size:11px}
+.store-grid a span{font-size:9px;color:#8a7956}
+.store-grid a:hover{border-color:#9a8050;background:#fffdf7}
+@media(max-width:680px){.home-book-cover{width:min(74%,270px);max-height:360px}.catalogue-real-cover{height:310px;max-width:75%}.detail-real-cover{height:auto;width:min(82%,330px);max-height:none}.detail-cover{min-height:0;padding:30px 18px}.store-grid{grid-template-columns:1fr}}
