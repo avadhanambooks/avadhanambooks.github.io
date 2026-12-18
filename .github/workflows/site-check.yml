@@ -141,7 +141,7 @@ jobs:
           if not llms.exists():
               errors.append("llms.txt is missing")
           else:
-              for url in re.findall(r"https://avadhanambooks\\.github\\.io/[^\\s)]+", llms.read_text(encoding="utf-8")):
+          for url in re.findall(r"https://avadhanambooks\.github\.io/[^\s)]+", llms.read_text(encoding="utf-8")):
                   u = urlparse(url)
                   target = ROOT / unquote(u.path).lstrip("/")
                   if u.path.endswith("/") or not target.suffix: target = target / "index.html"
