@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avadhanambooks.github.io/sitemap.xml
