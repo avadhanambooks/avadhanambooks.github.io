@@ -15,6 +15,9 @@ A lightweight, accessible, mobile-first static website for the AVADHANAM publish
 ## Hosting
 Static HTML/CSS/JS; no build step or paid service is required. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save if Pages is not already enabled.
 
+## Enable GitHub Pages
+In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The GitHub Pages site will publish from the repository root. If GitHub shows a Pages setup prompt, complete this step once.
+
 ## Before public launch
 - Replace the typographic book mockup with the approved retail cover image.
 - Set a monitored contact email and confirm it works.
