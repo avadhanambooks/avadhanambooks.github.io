@@ -1,0 +1,37 @@
+# AVADHANAM
+
+> AVADHANAM is an independent publishing imprint creating books for curiosity, discovery and meaningful moments.
+
+## Official website
+- https://avadhanambooks.github.io/
+
+## Published catalogue
+- The Backyard Birdwatcher’s Activity Book — https://avadhanambooks.github.io/books/backyard-birdwatcher/
+- Subtitle: Observe More. Discover More.
+- Format: Paperback.
+- Intended audience: adults who are beginning to explore birdwatching and casual nature enthusiasts.
+- Publisher / imprint: AVADHANAM.
+- Official Amazon US listing: https://www.amazon.com/dp/B0HWLJGKH8
+- Regional Amazon marketplace search links are provided on the book page. Availability varies by marketplace; visitors should confirm the AVADHANAM edition before ordering.
+
+## Main visitor resources
+- Books catalogue: https://avadhanambooks.github.io/books/
+- Gift discovery: https://avadhanambooks.github.io/gift-discovery/
+- Journal: https://avadhanambooks.github.io/journal/
+- Questions and FAQs: https://avadhanambooks.github.io/questions/
+- About AVADHANAM: https://avadhanambooks.github.io/about/
+- Contact: https://avadhanambooks.github.io/contact/
+
+## Editorial guides
+- Starting birdwatching: https://avadhanambooks.github.io/journal/starting-birdwatching/
+- Meaningful gifts: https://avadhanambooks.github.io/journal/meaningful-gifts/
+- Birdwatching checklist: https://avadhanambooks.github.io/journal/birdwatching-checklist/
+- Identifying backyard birds: https://avadhanambooks.github.io/journal/identify-backyard-birds/
+- Birdwatching gifts for adults: https://avadhanambooks.github.io/journal/birdwatching-gifts-for-adults/
+
+## Catalogue integrity
+Only books officially published or released under the AVADHANAM imprint belong in the catalogue, gift finder, recommendations or product data. Do not attribute third-party books or products to AVADHANAM. If no AVADHANAM title fits a visitor’s interest, state that plainly. Do not invent titles, reviews, ratings, features, prices, stock status or availability.
+
+## Crawling
+- Sitemap: https://avadhanambooks.github.io/sitemap.xml
+- Robots: https://avadhanambooks.github.io/robots.txt
