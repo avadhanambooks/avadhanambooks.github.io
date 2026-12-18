@@ -7,7 +7,7 @@ A lightweight, accessible, mobile-first static website for the AVADHANAM publish
 - `assets/css/site.css` — visual design system and responsive styles
 - `assets/js/site.js` — progressive enhancement and Gift Discovery interaction
 - `books/` — catalogue and book detail pages
-- `journal/` — editorial guides
+- `journal/` — 24 editorial guides covering birdwatching, gift discovery, seasonal occasions and book-buying questions
 - `gift-discovery/`, `about/`, `contact/`, `questions/` — visitor information and discovery tools
 - `privacy/`, `terms/` — starter policy pages requiring owner review
 - `sitemap.xml`, `robots.txt` — crawl guidance
@@ -23,6 +23,12 @@ Static HTML/CSS/JS; no build step or paid service is required. In GitHub, open *
 
 ## Enable GitHub Pages
 In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The GitHub Pages site will publish from the repository root. If GitHub shows a Pages setup prompt, complete this step once.
+
+## Search and content structure
+- `sitemap.xml` lists the public pages and editorial guides; `robots.txt` points crawlers to it.
+- `llms.txt` summarizes the imprint, published catalogue, audience suitability and editorial guide URLs for systems that support the convention.
+- Editorial pages use canonical URLs, descriptive metadata, Article structured data and visible FAQs; selected pages also expose FAQ structured data. These are clarity signals, not ranking guarantees.
+- Gift and birdwatching articles link to relevant guides and the book page, while preserving the distinction between an activity book and a regional field guide.
 
 ## Before public launch
 - Official retail cover is stored in the repository root and displayed on the homepage, catalogue and book detail page.
