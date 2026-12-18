@@ -5,7 +5,19 @@
  const items=document.querySelectorAll('.reveal');
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});items.forEach(el=>observer.observe(el));}else{items.forEach(el=>el.classList.add('is-visible'));}
  const giftButton=document.getElementById('gift-submit');
- if(giftButton){giftButton.addEventListener('click',()=>{const interest=document.getElementById('gift-interest').value;const person=document.getElementById('gift-person').value;const occasion=document.getElementById('gift-occasion').value;const result=document.getElementById('gift-result');if(interest==='nature'){result.innerHTML='<span class="result-spark">✳</span><p class="eyebrow">A MATCH FROM OUR CURRENT BOOKSHELF</p><h2>A little more nature<br><em>might be just right.</em></h2><p>For someone interested in birds, wildlife or nature, consider <strong>The Backyard Birdwatcher’s Activity Book</strong> by AVADHANAM. It is positioned for adults who are beginning to explore birdwatching. Occasion: '+occasion+'.</p><a class="button" href="/books/backyard-birdwatcher/">Explore the book →</a>';}else{result.innerHTML='<span class="result-spark">✳</span><p class="eyebrow">NO FORCED MATCHES</p><h2>We don’t have<br><em>the right title yet.</em></h2><p>Our current published catalogue has one title: a birdwatching activity book for adult beginners. It may not suit this interest, and we would rather be honest than recommend an unrelated book. We’ll add more ideas as the catalogue grows.</p><a class="button" href="/books/">See our current catalogue →</a>';}});}
+ if(giftButton){giftButton.addEventListener('click',()=>{
+  const interest=document.getElementById('gift-interest').value;
+  const person=document.getElementById('gift-person').value;
+  const result=document.getElementById('gift-result');
+  if(person==='child'){
+   result.innerHTML=`<span class="result-spark">✳</span><p class="eyebrow">AN HONEST AGE CHECK</p><h2>We would not recommend this one <em>for a child.</em></h2><p>Our only current title, The Backyard Birdwatcher’s Activity Book, is positioned for adult beginners—not as a children’s or teen book. We would rather not suggest an unsuitable gift.</p><a class="button" href="/books/">See the current AVADHANAM catalogue →</a>`;
+  }else if(interest==='nature'){
+   result.innerHTML=`<span class="result-spark">✳</span><p class="eyebrow">A GENUINE MATCH FROM OUR CATALOGUE</p><h2>A thoughtful nature gift <em>for an adult.</em></h2><p>The Backyard Birdwatcher’s Activity Book by AVADHANAM may suit an adult who is curious about birds and beginning to explore birdwatching. It is not a specialist field guide and may not suit an experienced birder seeking detailed species reference.</p><a class="button" href="/books/backyard-birdwatcher/">See the book and buying options →</a>`;
+  }else{
+   result.innerHTML=`<span class="result-spark">✳</span><p class="eyebrow">NO FORCED MATCHES</p><h2>We don’t have <em>the right title yet.</em></h2><p>Our current catalogue has one book for adult beginner birdwatchers. It does not clearly match this interest, so we will not recommend it just to fill the space.</p><a class="button" href="/books/">See our current catalogue →</a>`;
+  }
+  result.classList.remove('result-arrive');requestAnimationFrame(()=>result.classList.add('result-arrive'));
+ });}
  const questionSearch=document.getElementById('question-search');
  if(questionSearch){const questions=[...document.querySelectorAll('.faq-block details')];const count=document.getElementById('question-count');questionSearch.addEventListener('input',()=>{const term=questionSearch.value.trim().toLowerCase();let visible=0;questions.forEach(item=>{const match=!term||item.textContent.toLowerCase().includes(term);item.hidden=!match;if(match)visible++;});count.textContent=term?visible+' matching question'+(visible===1?'':'s')+'.':'Browse all questions below.';});}
 })();
