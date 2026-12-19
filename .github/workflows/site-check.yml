@@ -64,7 +64,7 @@ jobs:
                   if self.in_jsonld: self.json_text += data
 
           pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
-          public_pages = [p for p in pages if p.relative_to(ROOT).as_posix() != "404.html"]
+          public_pages = [p for p in pages if p.relative_to(ROOT).as_posix() not in {"404.html", "google3de2cfdb8005e535.html"}]
           parsed = {}
           for page in pages:
               parser = PageParser()
