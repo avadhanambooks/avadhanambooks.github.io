@@ -88,3 +88,7 @@ body{background:#f7f3e9;color:#202c32;font-size:15px;letter-spacing:.002em}
 @media(prefers-reduced-motion:reduce){.hero-bird,.art-orbit,.ticker div,.closing-orbit,.book-stage:before{animation:none!important}.reveal,.js-motion .reveal{opacity:1;transform:none;transition:none}.button,.discovery-card,.home-book-cover{transition:none}}
 
 .hero-bird{translate:var(--pointer-x,0) var(--pointer-y,0);transition:translate .25s ease-out}.result-arrive{animation:result-rise .7s cubic-bezier(.2,.8,.2,1) both}@keyframes result-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* New official AVADHANAM logo */
+.brand{gap:0;letter-spacing:normal}.brand-logo{display:block;width:auto;height:58px;max-width:210px;object-fit:contain}.brand-footer .brand-logo{height:64px;filter:brightness(0) invert(1)}
+@media(max-width:680px){.brand-logo{height:49px;max-width:175px}.brand-footer .brand-logo{height:56px}}
